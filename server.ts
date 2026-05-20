@@ -44,7 +44,7 @@ app.post("/api/generate", async (req, res) => {
 
     if (!process.env.GEMINI_API_KEY) {
       return res.status(500).json({ 
-        error: "伺服器未偵測到 GEMINI_API_KEY。請至 AI Studio 右上方 **Settings > Secrets** 設定您的金鑰。" 
+        error: "伺服器未偵測到 GEMINI_API_KEY。請於 .env 中設定您的金鑰。" 
       });
     }
 
@@ -84,7 +84,7 @@ ${text}
 
 // Start Express Server & Integrate Vite middleware
 async function startServer() {
-  const PORT = 3000;
+  const PORT = Number(process.env.PORT || 3000);
 
   if (process.env.NODE_ENV !== "production") {
     const vite = await createViteServer({
